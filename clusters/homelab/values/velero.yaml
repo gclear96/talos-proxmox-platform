@@ -27,9 +27,9 @@ velero:
           key: cloud
         config:
           region: us-east-1
-          s3Url: http://192.168.50.240:8333
+          s3Url: https://backup-s3.magomago.moe
           s3ForcePathStyle: "true"
-          insecureSkipTLSVerify: "true"
+          insecureSkipTLSVerify: "false"
 
   backupsEnabled: true
   snapshotsEnabled: false
