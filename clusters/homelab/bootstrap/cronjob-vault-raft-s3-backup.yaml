@@ -29,7 +29,7 @@ spec:
                 - -ec
                 - |
                   ts="$(date -u +%Y%m%dT%H%M%SZ)"
-                  export VAULT_ADDR="http://127.0.0.1:8200"
+                  export VAULT_ADDR="http://platform-vault.vault.svc:8200"
                   export VAULT_TOKEN="$(cat /vault-token/token)"
                   vault operator raft snapshot save /work/vault-raft.snap
                   printf "%s" "$ts" > /work/timestamp

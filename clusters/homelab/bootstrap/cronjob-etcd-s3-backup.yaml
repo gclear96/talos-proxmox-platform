@@ -25,7 +25,7 @@ spec:
               image: ghcr.io/siderolabs/talosctl:v1.11.6
               imagePullPolicy: IfNotPresent
               command:
-                - talosctl
+                - /talosctl
               args:
                 - --talosconfig=/etc/talos/talosconfig
                 - -n
