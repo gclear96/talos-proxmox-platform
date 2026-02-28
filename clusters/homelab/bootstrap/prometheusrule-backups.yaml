@@ -1,0 +1,51 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-backups
+  namespace: monitoring
+  labels:
+    release: platform-kube-prometheus-stack
+spec:
+  groups:
+    - name: platform.backups
+      rules:
+        - alert: VeleroBackupFailed
+          expr: increase(velero_backup_failure_total[1h]) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Velero backup failed in the last hour
+            description: One or more Velero backups failed recently.
+        - alert: VeleroBackupPartiallyFailed
+          expr: increase(velero_backup_partial_failure_total[1h]) > 0
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Velero backup partially failed in the last hour
+            description: One or more Velero backups completed with partial failures recently.
+        - alert: VeleroNoSuccessfulBackup24h
+          expr: increase(velero_backup_success_total[24h]) < 1
+          for: 30m
+          labels:
+            severity: critical
+          annotations:
+            summary: No successful Velero backup in 24h
+            description: Velero has not reported a successful backup in the last 24 hours.
+        - alert: BackupCronJobSuspended
+          expr: kube_cronjob_spec_suspend{namespace=~"vault|authentik|velero",cronjob=~"vault-raft-s3-backup|authentik-db-s3-backup|etcd-s3-backup"} == 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Backup CronJob is suspended
+            description: A backup CronJob is suspended and will not run.
+        - alert: BackupCronJobNoRecentSuccess
+          expr: time() - kube_cronjob_status_last_successful_time{namespace=~"vault|authentik|velero",cronjob=~"vault-raft-s3-backup|authentik-db-s3-backup|etcd-s3-backup"} > 93600
+          for: 30m
+          labels:
+            severity: critical
+          annotations:
+            summary: Backup CronJob has no recent successful run
+            description: A backup CronJob has not completed successfully in the expected window.

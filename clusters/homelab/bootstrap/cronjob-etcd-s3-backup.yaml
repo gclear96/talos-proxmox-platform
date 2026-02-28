@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: etcd-s3-backup
+  namespace: velero
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          volumes:
+            - name: work
+              emptyDir: {}
+            - name: talosconfig
+              secret:
+                secretName: etcd-backup-talosconfig
+          initContainers:
+            - name: snapshot
+              image: ghcr.io/siderolabs/talosctl:v1.11.6
+              imagePullPolicy: IfNotPresent
+              command:
+                - talosctl
+              args:
+                - --talosconfig=/etc/talos/talosconfig
+                - -n
+                - 192.168.50.201
+                - etcd
+                - snapshot
+                - /work/etcd.snapshot
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: talosconfig
+                  mountPath: /etc/talos/talosconfig
+                  subPath: talosconfig
+                  readOnly: true
+          containers:
+            - name: upload
+              image: minio/mc:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+                  mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
+                  mc cp /work/etcd.snapshot "backup/${S3_ETCD_BUCKET}/etcd-${ts}.snapshot"
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: velero-s3-credentials
+                      key: AWS_ACCESS_KEY_ID
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: velero-s3-credentials
+                      key: AWS_SECRET_ACCESS_KEY
+                - name: S3_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: velero-s3-credentials
+                      key: endpoint
+                - name: S3_ETCD_BUCKET
+                  valueFrom:
+                    secretKeyRef:
+                      name: velero-s3-credentials
+                      key: etcd_bucket
+              volumeMounts:
+                - name: work
+                  mountPath: /work

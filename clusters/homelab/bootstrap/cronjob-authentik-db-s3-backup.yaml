@@ -1,0 +1,81 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: authentik-db-s3-backup
+  namespace: authentik
+spec:
+  schedule: "30 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          volumes:
+            - name: work
+              emptyDir: {}
+          initContainers:
+            - name: dump-db
+              image: postgres:16
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+                  export PGPASSWORD="$AUTHENTIK_POSTGRES_PASSWORD"
+                  pg_dump -h "$AUTHENTIK_POSTGRES_HOST" -U "$AUTHENTIK_POSTGRES_USER" -d "$AUTHENTIK_POSTGRES_DB" -Fc -f "/work/authentik-${ts}.dump"
+                  printf "%s" "$ts" > /work/timestamp
+              env:
+                - name: AUTHENTIK_POSTGRES_HOST
+                  value: platform-authentik-postgresql
+                - name: AUTHENTIK_POSTGRES_DB
+                  value: authentik
+                - name: AUTHENTIK_POSTGRES_USER
+                  value: authentik
+                - name: AUTHENTIK_POSTGRES_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: authentik-postgresql
+                      key: password
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+          containers:
+            - name: upload
+              image: minio/mc:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  ts="$(cat /work/timestamp)"
+                  mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
+                  mc cp "/work/authentik-${ts}.dump" "backup/${S3_AUTHENTIK_BUCKET}/authentik-${ts}.dump"
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: authentik-backup-s3
+                      key: AWS_ACCESS_KEY_ID
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: authentik-backup-s3
+                      key: AWS_SECRET_ACCESS_KEY
+                - name: S3_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: authentik-backup-s3
+                      key: S3_ENDPOINT
+                - name: S3_AUTHENTIK_BUCKET
+                  valueFrom:
+                    secretKeyRef:
+                      name: authentik-backup-s3
+                      key: S3_AUTHENTIK_BUCKET
+              volumeMounts:
+                - name: work
+                  mountPath: /work
