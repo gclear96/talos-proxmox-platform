@@ -25,9 +25,7 @@ resources:
   - external-secrets-vault-forgejo.yaml
   - external-secrets-vault-forgejo-runner.yaml
   - external-secrets-vault-monitoring.yaml
-  - external-secrets-vault-vault-backup.yaml
   - external-secrets-vault-velero.yaml
   - cronjob-etcd-s3-backup.yaml
-  - cronjob-vault-raft-s3-backup.yaml
   - cronjob-authentik-db-s3-backup.yaml
   - prometheusrule-backups.yaml

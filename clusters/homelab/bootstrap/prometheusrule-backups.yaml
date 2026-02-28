@@ -34,7 +34,7 @@ spec:
             summary: No successful Velero backup in 24h
             description: Velero has not reported a successful backup in the last 24 hours.
         - alert: BackupCronJobSuspended
-          expr: kube_cronjob_spec_suspend{namespace=~"vault|authentik|velero",cronjob=~"vault-raft-s3-backup|authentik-db-s3-backup|etcd-s3-backup"} == 1
+          expr: kube_cronjob_spec_suspend{namespace=~"authentik|velero",cronjob=~"authentik-db-s3-backup|etcd-s3-backup"} == 1
           for: 10m
           labels:
             severity: warning
@@ -42,7 +42,7 @@ spec:
             summary: Backup CronJob is suspended
             description: A backup CronJob is suspended and will not run.
         - alert: BackupCronJobNoRecentSuccess
-          expr: time() - kube_cronjob_status_last_successful_time{namespace=~"vault|authentik|velero",cronjob=~"vault-raft-s3-backup|authentik-db-s3-backup|etcd-s3-backup"} > 93600
+          expr: time() - kube_cronjob_status_last_successful_time{namespace=~"authentik|velero",cronjob=~"authentik-db-s3-backup|etcd-s3-backup"} > 93600
           for: 30m
           labels:
             severity: critical
