@@ -50,6 +50,8 @@ spec:
       kind: StorageClass
     - group: storage.k8s.io
       kind: CSIDriver
+    - group: snapshot.storage.k8s.io
+      kind: VolumeSnapshotClass
     - group: scheduling.k8s.io
       kind: PriorityClass
     - group: cert-manager.io

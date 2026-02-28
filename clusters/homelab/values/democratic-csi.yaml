@@ -4,7 +4,7 @@ democratic-csi:
 
   controller:
     externalSnapshotter:
-      enabled: false
+      enabled: true
 
   driver:
     existingConfigSecret: democratic-csi-driver-config
@@ -25,4 +25,13 @@ democratic-csi:
       parameters:
         fsType: ext4
       mountOptions: []
+      secrets: {}
+
+  volumeSnapshotClasses:
+    - name: democratic-iscsi
+      annotations:
+        snapshot.storage.kubernetes.io/is-default-class: "true"
+      deletionPolicy: Delete
+      parameters:
+        detachedSnapshots: "false"
       secrets: {}
