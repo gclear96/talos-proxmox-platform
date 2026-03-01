@@ -27,7 +27,10 @@ metadata:
   name: allow-from-ingress-nginx
   namespace: forgejo
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo
+      app.kubernetes.io/name: forgejo
   policyTypes:
     - Ingress
   ingress:
@@ -35,6 +38,16 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: ingress-nginx
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: controller
+              app.kubernetes.io/instance: platform-ingress-nginx
+              app.kubernetes.io/name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 3000
+        - protocol: TCP
+          port: 2222
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -42,7 +55,10 @@ metadata:
   name: allow-from-monitoring
   namespace: forgejo
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: forgejo
+      app.kubernetes.io/name: forgejo
   policyTypes:
     - Ingress
   ingress:
@@ -50,3 +66,10 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: platform-kube-prometheus-s-prometheus
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 3000

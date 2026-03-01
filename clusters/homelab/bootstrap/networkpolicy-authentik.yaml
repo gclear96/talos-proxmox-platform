@@ -27,7 +27,11 @@ metadata:
   name: allow-from-ingress-nginx
   namespace: authentik
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: server
+      app.kubernetes.io/instance: platform-authentik
+      app.kubernetes.io/name: authentik
   policyTypes:
     - Ingress
   ingress:
@@ -35,6 +39,16 @@ spec:
         - namespaceSelector:
             matchLabels:
               kubernetes.io/metadata.name: ingress-nginx
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: controller
+              app.kubernetes.io/instance: platform-ingress-nginx
+              app.kubernetes.io/name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: TCP
+          port: 9443
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -42,7 +56,11 @@ metadata:
   name: allow-from-auth-clients
   namespace: authentik
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/component: server
+      app.kubernetes.io/instance: platform-authentik
+      app.kubernetes.io/name: authentik
   policyTypes:
     - Ingress
   ingress:
@@ -56,3 +74,8 @@ spec:
                   - forgejo
                   - monitoring
                   - vault
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: TCP
+          port: 9443
