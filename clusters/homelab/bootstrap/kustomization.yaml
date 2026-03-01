@@ -22,7 +22,6 @@ resources:
   - namespace-metallb-system.yaml
   - namespace-monitoring.yaml
   - networkpolicy-monitoring.yaml
-  - networkpolicy-monitoring-egress.yaml
   - namespace-velero.yaml
   - networkpolicy-velero.yaml
   - networkpolicy-velero-egress.yaml
