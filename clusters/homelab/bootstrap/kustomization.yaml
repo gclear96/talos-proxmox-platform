@@ -13,6 +13,7 @@ resources:
   - networkpolicy-argocd.yaml
   - namespace-authentik.yaml
   - networkpolicy-authentik.yaml
+  - networkpolicy-authentik-egress.yaml
   - namespace-democratic-csi.yaml
   - namespace-forgejo.yaml
   - networkpolicy-forgejo.yaml

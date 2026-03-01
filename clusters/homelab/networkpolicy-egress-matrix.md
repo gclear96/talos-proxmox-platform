@@ -15,7 +15,7 @@ Apply one namespace at a time and verify app health before moving to the next na
 Current rollout status:
 
 - `forgejo`: implemented (`networkpolicy-forgejo-egress.yaml`)
-- `authentik`: planned
+- `authentik`: implemented (`networkpolicy-authentik-egress.yaml`)
 - `velero`: planned
 - `monitoring`: planned
 - `argocd`: planned
