@@ -17,7 +17,7 @@ Current rollout status:
 - `forgejo`: implemented (`networkpolicy-forgejo-egress.yaml`)
 - `authentik`: implemented (`networkpolicy-authentik-egress.yaml`)
 - `velero`: implemented (`networkpolicy-velero-egress.yaml`)
-- `monitoring`: planned
+- `monitoring`: implemented (`networkpolicy-monitoring-egress.yaml`)
 - `argocd`: planned
 
 ## Baseline allow rules (all namespaces)
