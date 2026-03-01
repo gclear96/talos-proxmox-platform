@@ -10,13 +10,18 @@ resources:
   - application-vault.yaml
   - application-kube-prometheus-stack.yaml
   - argocd-ingress.yaml
+  - networkpolicy-argocd.yaml
   - namespace-authentik.yaml
+  - networkpolicy-authentik.yaml
   - namespace-democratic-csi.yaml
   - namespace-forgejo.yaml
+  - networkpolicy-forgejo.yaml
   - namespace-forgejo-runner.yaml
   - namespace-metallb-system.yaml
   - namespace-monitoring.yaml
+  - networkpolicy-monitoring.yaml
   - namespace-velero.yaml
+  - networkpolicy-velero.yaml
   - validatingadmissionpolicy-privileged-namespace-guardrails.yaml
   - sa-vault-auth.yaml
   - rbac-vault-tokenreview.yaml
