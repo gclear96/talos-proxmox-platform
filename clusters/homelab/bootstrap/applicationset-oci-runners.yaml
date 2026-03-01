@@ -13,7 +13,6 @@ spec:
             chart: forgejo-runner
             version: 0.6.18
             forgejoUrl: https://forgejo.k8s.magomago.moe
-            configInitSecretName: forgejo-runner-init
   template:
     metadata:
       name: 'platform-{{name}}'
@@ -30,8 +29,8 @@ spec:
               config:
                 # Keep secrets out of Git: the registration token is provided via a Secret
                 # (typically provisioned from Vault via External Secrets).
-                create: true
-                existingInitSecret: "{{configInitSecretName}}"
+                create: false
+                existingSecret: forgejo-runner-config
                 file:
                   runner:
                     labels:
