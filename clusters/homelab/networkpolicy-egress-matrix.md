@@ -17,7 +17,7 @@ Current rollout status:
 - `forgejo`: implemented (`networkpolicy-forgejo-egress.yaml`)
 - `authentik`: implemented (`networkpolicy-authentik-egress.yaml`)
 - `velero`: implemented (`networkpolicy-velero-egress.yaml`)
-- `monitoring`: deferred (kube-apiserver path under Cilium + K8s NetworkPolicy needs a Cilium-aware allow strategy)
+- `monitoring`: implemented via Cilium policy (`networkpolicy-monitoring-egress-cilium.yaml`)
 - `argocd`: planned
 
 ## Baseline allow rules (all namespaces)
