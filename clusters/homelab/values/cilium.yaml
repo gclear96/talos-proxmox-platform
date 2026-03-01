@@ -3,13 +3,13 @@ cilium:
 
   operator:
     unmanagedPodWatcher:
-      restart: false
+      restart: true
 
   routingMode: tunnel
   tunnelProtocol: vxlan
 
   cni:
-    customConf: true
+    customConf: false
     uninstall: false
 
   ipam:
@@ -18,7 +18,7 @@ cilium:
       clusterPoolIPv4PodCIDRList:
         - 10.245.0.0/16
 
-  policyEnforcementMode: never
+  policyEnforcementMode: default
 
   bpf:
     hostLegacyRouting: true

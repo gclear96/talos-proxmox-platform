@@ -7,7 +7,6 @@ resources:
   - applicationset-wrapped-charts.yaml
   - applicationset-oci.yaml
   - applicationset-oci-runners.yaml
-  - ciliumnodeconfig-cilium-migration.yaml
   - application-vault.yaml
   - application-kube-prometheus-stack.yaml
   - argocd-ingress.yaml
