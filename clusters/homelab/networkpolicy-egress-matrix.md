@@ -26,6 +26,7 @@ These are needed in every namespace before enabling `default-deny-egress`:
 
 - DNS: to `kube-system` CoreDNS (`k8s-app: kube-dns`) on UDP/TCP `53`
 - Kubernetes API: to `10.96.0.1/32` on TCP `443`
+- Kubernetes API (post-DNAT path): to control-plane subnet `192.168.50.0/24` on TCP `443` and `6443`
 
 ## Namespace-specific allow rules
 
