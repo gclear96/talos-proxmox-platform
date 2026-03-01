@@ -16,6 +16,7 @@ resources:
   - namespace-democratic-csi.yaml
   - namespace-forgejo.yaml
   - networkpolicy-forgejo.yaml
+  - networkpolicy-forgejo-egress.yaml
   - namespace-forgejo-runner.yaml
   - namespace-metallb-system.yaml
   - namespace-monitoring.yaml
