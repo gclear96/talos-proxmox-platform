@@ -11,6 +11,7 @@ resources:
   - application-kube-prometheus-stack.yaml
   - argocd-ingress.yaml
   - networkpolicy-argocd.yaml
+  - networkpolicy-argocd-egress.yaml
   - namespace-authentik.yaml
   - networkpolicy-authentik.yaml
   - networkpolicy-authentik-egress.yaml

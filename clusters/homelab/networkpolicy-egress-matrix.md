@@ -18,7 +18,7 @@ Current rollout status:
 - `authentik`: implemented (`networkpolicy-authentik-egress.yaml`)
 - `velero`: implemented (`networkpolicy-velero-egress.yaml`)
 - `monitoring`: implemented via Cilium policy (`networkpolicy-monitoring-egress-cilium.yaml`)
-- `argocd`: planned
+- `argocd`: implemented (`networkpolicy-argocd-egress.yaml`)
 
 ## Baseline allow rules (all namespaces)
 
