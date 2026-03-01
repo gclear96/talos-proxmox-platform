@@ -16,7 +16,7 @@ Current rollout status:
 
 - `forgejo`: implemented (`networkpolicy-forgejo-egress.yaml`)
 - `authentik`: implemented (`networkpolicy-authentik-egress.yaml`)
-- `velero`: planned
+- `velero`: implemented (`networkpolicy-velero-egress.yaml`)
 - `monitoring`: planned
 - `argocd`: planned
 
