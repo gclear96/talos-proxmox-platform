@@ -38,6 +38,7 @@ ApplicationSet (`clusters/homelab/bootstrap/applicationset-oci.yaml`).
   - democratic-csi `0.15.1`
   - oauth2-proxy `10.0.0`
   - metallb `0.15.3`
+  - cilium `1.18.1`
   - authentik `2025.10.3`
 - OCI apps:
   - Forgejo (`oci://code.forgejo.org/forgejo-helm/forgejo`, pinned `15.0.3`)
@@ -51,6 +52,7 @@ Wrapper-chart apps are deployed to fixed namespaces for production-style separat
 - `cert-manager` → `cert-manager`
 - `porkbun-webhook` → `cert-manager`
 - `metallb` → `metallb-system`
+- `cilium` → `kube-system`
 - `democratic-csi` → `democratic-csi`
 - `metrics-server` → `metrics-server`
 - `external-secrets` → `external-secrets`

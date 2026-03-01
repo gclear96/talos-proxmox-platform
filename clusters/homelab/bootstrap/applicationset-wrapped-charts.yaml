@@ -19,6 +19,9 @@ spec:
           - name: metallb
             namespace: metallb-system
             path: apps/metallb/chart
+          - name: cilium
+            namespace: kube-system
+            path: apps/cilium/chart
           - name: democratic-csi
             namespace: democratic-csi
             path: apps/democratic-csi/chart
