@@ -17,6 +17,7 @@ resources:
   - namespace-metallb-system.yaml
   - namespace-monitoring.yaml
   - namespace-velero.yaml
+  - validatingadmissionpolicy-privileged-namespace-guardrails.yaml
   - sa-vault-auth.yaml
   - rbac-vault-tokenreview.yaml
   - external-secrets-vault-argocd.yaml

@@ -1,0 +1,67 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: privileged-namespace-guardrails
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !has(object.spec.hostNetwork)
+        || object.spec.hostNetwork == false
+      message: "hostNetwork should stay disabled in privileged namespaces unless explicitly excepted."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !has(object.spec.hostPID)
+        || object.spec.hostPID == false
+      message: "hostPID should stay disabled in privileged namespaces unless explicitly excepted."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !has(object.spec.hostIPC)
+        || object.spec.hostIPC == false
+      message: "hostIPC should stay disabled in privileged namespaces unless explicitly excepted."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !(has(object.spec.volumes)
+        && object.spec.volumes.exists(v, has(v.hostPath)))
+      message: "hostPath should stay disabled in privileged namespaces unless explicitly excepted."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !(has(object.spec.containers)
+        && object.spec.containers.exists(c,
+          has(c.securityContext)
+          && has(c.securityContext.privileged)
+          && c.securityContext.privileged))
+      message: "privileged containers should not be introduced in privileged namespaces without review."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !(has(object.spec.initContainers)
+        && object.spec.initContainers.exists(c,
+          has(c.securityContext)
+          && has(c.securityContext.privileged)
+          && c.securityContext.privileged))
+      message: "privileged initContainers should not be introduced in privileged namespaces without review."
+    - expression: >-
+        !['monitoring', 'democratic-csi', 'metallb-system'].exists(ns, ns == object.metadata.namespace)
+        || !(has(object.spec.ephemeralContainers)
+        && object.spec.ephemeralContainers.exists(c,
+          has(c.securityContext)
+          && has(c.securityContext.privileged)
+          && c.securityContext.privileged))
+      message: "privileged ephemeralContainers should not be introduced in privileged namespaces without review."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: privileged-namespace-guardrails
+spec:
+  policyName: privileged-namespace-guardrails
+  validationActions:
+    - Warn
+    - Audit
