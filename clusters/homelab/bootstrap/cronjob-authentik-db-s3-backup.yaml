@@ -56,8 +56,9 @@ spec:
                 - -ec
                 - |
                   ts="$(cat /work/timestamp)"
+                  bucket="${S3_AUTHENTIK_BUCKET:-k8s-authentik-db}"
                   mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
-                  mc cp "/work/authentik-${ts}.dump" "backup/${S3_AUTHENTIK_BUCKET}/authentik-${ts}.dump"
+                  mc cp "/work/authentik-${ts}.dump" "backup/${bucket}/authentik-${ts}.dump"
               env:
                 - name: AWS_ACCESS_KEY_ID
                   valueFrom:
