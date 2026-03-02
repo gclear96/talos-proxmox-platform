@@ -27,6 +27,7 @@ resources:
   - namespace-velero.yaml
   - networkpolicy-velero.yaml
   - networkpolicy-velero-egress.yaml
+  - networkpolicy-velero-egress-cilium.yaml
   - validatingadmissionpolicy-privileged-namespace-guardrails.yaml
   - sa-vault-auth.yaml
   - rbac-vault-tokenreview.yaml
