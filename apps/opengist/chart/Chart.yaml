@@ -1,0 +1,9 @@
+apiVersion: v2
+name: opengist
+version: 0.1.0
+type: application
+
+dependencies:
+  - name: opengist
+    version: 0.6.0
+    repository: https://helm.opengist.io

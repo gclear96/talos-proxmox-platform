@@ -1,0 +1,9 @@
+apiVersion: v2
+name: openwebui
+version: 0.1.0
+type: application
+
+dependencies:
+  - name: open-webui
+    version: 12.8.1
+    repository: https://helm.openwebui.com

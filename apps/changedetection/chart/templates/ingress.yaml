@@ -1,0 +1,35 @@
+{{- if .Values.changedetection.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "changedetection.fullname" . }}
+  labels:
+    {{- include "changedetection.labels" . | nindent 4 }}
+  {{- with .Values.changedetection.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- if .Values.changedetection.ingress.className }}
+  ingressClassName: {{ .Values.changedetection.ingress.className }}
+  {{- end }}
+  {{- with .Values.changedetection.ingress.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range .Values.changedetection.ingress.hosts }}
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          {{- range .paths }}
+          - path: {{ .path }}
+            pathType: {{ .pathType }}
+            backend:
+              service:
+                name: {{ include "changedetection.fullname" $ }}
+                port:
+                  number: {{ $.Values.changedetection.service.port }}
+          {{- end }}
+    {{- end }}
+{{- end }}

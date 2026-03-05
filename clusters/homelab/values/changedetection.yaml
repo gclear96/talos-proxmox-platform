@@ -1,0 +1,47 @@
+changedetection:
+  image:
+    repository: ghcr.io/dgtlmoon/changedetection.io
+    tag: latest
+    pullPolicy: IfNotPresent
+
+  service:
+    type: ClusterIP
+    port: 5000
+
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/auth-url: "http://platform-oauth2-proxy-oauth2-proxy.oauth2-proxy.svc.cluster.local/oauth2/auth"
+      nginx.ingress.kubernetes.io/auth-signin: "https://oauth2-proxy.k8s.magomago.moe/oauth2/start?rd=$scheme://$host$request_uri"
+      nginx.ingress.kubernetes.io/auth-response-headers: "X-Auth-Request-User,X-Auth-Request-Email,Authorization"
+    hosts:
+      - host: changedetection.k8s.magomago.moe
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: changedetection-tls
+        hosts:
+          - changedetection.k8s.magomago.moe
+
+  persistence:
+    enabled: true
+    size: 5Gi
+    accessModes:
+      - ReadWriteOnce
+    storageClassName: democratic-iscsi
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+  env:
+    - name: BASE_URL
+      value: https://changedetection.k8s.magomago.moe

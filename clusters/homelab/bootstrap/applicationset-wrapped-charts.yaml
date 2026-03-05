@@ -43,6 +43,24 @@ spec:
           - name: velero
             namespace: velero
             path: apps/velero/chart
+          - name: oauth2-proxy
+            namespace: oauth2-proxy
+            path: apps/oauth2-proxy/chart
+          - name: changedetection
+            namespace: changedetection
+            path: apps/changedetection/chart
+          - name: jellyseerr
+            namespace: jellyseerr
+            path: apps/jellyseerr/chart
+          - name: openwebui
+            namespace: openwebui
+            path: apps/openwebui/chart
+          - name: stirling-pdf
+            namespace: stirling-pdf
+            path: apps/stirling-pdf/chart
+          - name: opengist
+            namespace: opengist
+            path: apps/opengist/chart
   template:
     metadata:
       name: 'platform-{{name}}'

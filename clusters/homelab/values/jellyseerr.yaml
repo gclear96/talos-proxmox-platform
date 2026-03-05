@@ -1,0 +1,37 @@
+seerr-chart:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - host: jellyseerr.k8s.magomago.moe
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: jellyseerr-tls
+        hosts:
+          - jellyseerr.k8s.magomago.moe
+
+  config:
+    persistence:
+      size: 5Gi
+      accessModes:
+        - ReadWriteOnce
+      annotations: {}
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+  extraEnv:
+    - name: LOG_LEVEL
+      value: debug
+    - name: TZ
+      value: Asia/Tokyo

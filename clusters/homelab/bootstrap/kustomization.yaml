@@ -13,6 +13,7 @@ resources:
   - networkpolicy-argocd.yaml
   - networkpolicy-argocd-egress.yaml
   - namespace-authentik.yaml
+  - namespace-changedetection.yaml
   - networkpolicy-authentik.yaml
   - networkpolicy-authentik-egress.yaml
   - namespace-democratic-csi.yaml
@@ -22,6 +23,9 @@ resources:
   - namespace-forgejo-runner.yaml
   - namespace-metallb-system.yaml
   - namespace-monitoring.yaml
+  - namespace-openwebui.yaml
+  - namespace-opengist.yaml
+  - namespace-oauth2-proxy.yaml
   - networkpolicy-monitoring.yaml
   - networkpolicy-monitoring-egress-cilium.yaml
   - namespace-velero.yaml
@@ -37,6 +41,9 @@ resources:
   - external-secrets-vault-forgejo.yaml
   - external-secrets-vault-forgejo-runner.yaml
   - external-secrets-vault-monitoring.yaml
+  - external-secrets-vault-openwebui.yaml
+  - external-secrets-vault-opengist.yaml
+  - external-secrets-vault-oauth2-proxy.yaml
   - external-secrets-vault-velero.yaml
   - cronjob-etcd-s3-backup.yaml
   - cronjob-authentik-db-s3-backup.yaml

@@ -1,0 +1,17 @@
+{{- if .Values.changedetection.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "changedetection.fullname" . }}
+  labels:
+    {{- include "changedetection.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    {{- toYaml .Values.changedetection.persistence.accessModes | nindent 4 }}
+  resources:
+    requests:
+      storage: {{ .Values.changedetection.persistence.size }}
+  {{- if .Values.changedetection.persistence.storageClassName }}
+  storageClassName: {{ .Values.changedetection.persistence.storageClassName }}
+  {{- end }}
+{{- end }}

@@ -1,0 +1,31 @@
+stirling-pdf-chart:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - name: stirling-pdf.k8s.magomago.moe
+        path: /
+        tls: true
+        tlsSecret: stirling-pdf-tls
+
+  persistence:
+    enabled: true
+    size: 10Gi
+    accessMode: ReadWriteOnce
+    storageClass: democratic-iscsi
+    path: /configs
+
+  envs:
+    - name: DOCKER_ENABLE_SECURITY
+      value: "false"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi

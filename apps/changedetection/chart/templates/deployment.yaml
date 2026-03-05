@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "changedetection.fullname" . }}
+  labels:
+    {{- include "changedetection.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.changedetection.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "changedetection.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "changedetection.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      securityContext:
+        {{- toYaml .Values.changedetection.podSecurityContext | nindent 8 }}
+      containers:
+        - name: changedetection
+          image: "{{ .Values.changedetection.image.repository }}:{{ .Values.changedetection.image.tag }}"
+          imagePullPolicy: {{ .Values.changedetection.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+          env:
+            {{- with .Values.changedetection.env }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          securityContext:
+            {{- toYaml .Values.changedetection.securityContext | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.changedetection.resources | nindent 12 }}
+          volumeMounts:
+            - name: datastore
+              mountPath: /datastore
+      volumes:
+        - name: datastore
+          persistentVolumeClaim:
+            claimName: {{ include "changedetection.fullname" . }}

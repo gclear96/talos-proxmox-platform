@@ -1,0 +1,57 @@
+opengist:
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - host: opengist.k8s.magomago.moe
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: opengist-tls
+        hosts:
+          - opengist.k8s.magomago.moe
+
+  service:
+    ssh:
+      enabled: true
+      type: ClusterIP
+      port: 2222
+
+  persistence:
+    enabled: true
+    mode: perReplica
+    storageClass: democratic-iscsi
+    size: 10Gi
+    accessModes:
+      - ReadWriteOnce
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 1Gi
+
+  deployment:
+    env:
+      - name: OG_OAUTH2_PROVIDER
+        value: oidc
+      - name: OG_OIDC_PROVIDER_NAME
+        value: Authentik
+      - name: OG_OIDC_DISCOVERY_URL
+        value: https://authentik.k8s.magomago.moe/application/o/opengist/.well-known/openid-configuration
+      - name: OG_OIDC_CLIENT_KEY
+        valueFrom:
+          secretKeyRef:
+            name: opengist-oidc
+            key: client-id
+      - name: OG_OIDC_SECRET
+        valueFrom:
+          secretKeyRef:
+            name: opengist-oidc
+            key: client-secret
