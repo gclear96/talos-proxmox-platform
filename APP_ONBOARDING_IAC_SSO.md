@@ -108,3 +108,9 @@ Use this order to avoid missing-secret or auth-role races:
 - ChangeDetection: protected by ingress external auth through oauth2-proxy
 - OpenWebUI: native OIDC integration
 - OpenGist: native OIDC integration
+- Stirling-PDF: protected by ingress external auth through oauth2-proxy
+
+## oauth2-proxy notes for shared ingress-auth
+
+- For cross-subdomain ingress auth (for example `changedetection.*` and `stirling-pdf.*`), set oauth2-proxy cookie domain to `.k8s.magomago.moe`.
+- `https://oauth2-proxy.k8s.magomago.moe/oauth2` returning `404` is expected; use `/oauth2/start?...` or let ingress auth redirects drive the flow.

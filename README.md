@@ -37,6 +37,11 @@ ApplicationSet (`clusters/homelab/bootstrap/applicationset-oci.yaml`).
   - vault `0.31.0`
   - democratic-csi `0.15.1`
   - oauth2-proxy `10.0.0`
+  - changedetection (in-repo chart)
+  - jellyseerr (seerr-chart `3.2.0`)
+  - openwebui (`12.8.1`)
+  - opengist (`0.6.0`)
+  - stirling-pdf (`3.1.0`)
   - metallb `0.15.3`
   - cilium `1.18.1`
   - authentik `2025.10.3`
@@ -60,10 +65,18 @@ Wrapper-chart apps are deployed to fixed namespaces for production-style separat
 - `loki` → `loki`
 - `vault` → `vault`
 - `oauth2-proxy` → `oauth2-proxy`
+- `changedetection` → `changedetection`
+- `jellyseerr` → `jellyseerr`
+- `openwebui` → `openwebui`
+- `opengist` → `opengist`
+- `stirling-pdf` → `stirling-pdf`
 
 Additional apps can be enabled by adding entries to
 `clusters/homelab/bootstrap/applicationset-wrapped-charts.yaml` and creating
 per-app overrides in `clusters/homelab/values/` as needed.
+
+For the full app onboarding process with Vault + Authentik integration, see
+`APP_ONBOARDING_IAC_SSO.md`.
 
 ## Forgejo admin secret (no secrets in Git)
 
