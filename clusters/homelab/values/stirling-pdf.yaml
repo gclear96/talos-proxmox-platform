@@ -22,6 +22,18 @@ stirling-pdf-chart:
     - name: DOCKER_ENABLE_SECURITY
       value: "false"
 
+  probes:
+    liveness:
+      initialDelaySeconds: 90
+      timeoutSeconds: 3
+      periodSeconds: 10
+      failureThreshold: 6
+    readiness:
+      initialDelaySeconds: 45
+      timeoutSeconds: 3
+      periodSeconds: 10
+      failureThreshold: 12
+
   resources:
     requests:
       cpu: 100m

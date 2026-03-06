@@ -25,10 +25,6 @@ open-webui:
       - ReadWriteOnce
     storageClass: democratic-iscsi
 
-  extraEnvVars:
-    - name: ENABLE_OLLAMA_API
-      value: "False"
-
   sso:
     enabled: true
     enableSignup: true
