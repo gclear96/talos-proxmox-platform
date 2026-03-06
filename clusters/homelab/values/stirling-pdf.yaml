@@ -24,6 +24,8 @@ stirling-pdf-chart:
   envs:
     - name: DOCKER_ENABLE_SECURITY
       value: "false"
+    - name: SECURITY_ENABLELOGIN
+      value: "false"
 
   probes:
     liveness:
