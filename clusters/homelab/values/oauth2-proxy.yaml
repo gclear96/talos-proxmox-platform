@@ -27,6 +27,8 @@ oauth2-proxy:
     reverse-proxy: "true"
     set-xauthrequest: "true"
     cookie-secure: "true"
+    cookie-domain: .k8s.magomago.moe
+    cookie-samesite: lax
     insecure-oidc-allow-unverified-email: "true"
     whitelist-domain: .k8s.magomago.moe
 
