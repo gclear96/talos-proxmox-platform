@@ -61,6 +61,12 @@ spec:
           - name: opengist
             namespace: opengist
             path: apps/opengist/chart
+          - name: coredns-auth
+            namespace: coredns-auth
+            path: apps/coredns-auth/chart
+          - name: unbound
+            namespace: unbound
+            path: apps/unbound/chart
   template:
     metadata:
       name: 'platform-{{name}}'

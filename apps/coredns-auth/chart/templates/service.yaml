@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "coredns-auth.fullname" . }}
+  labels:
+{{ include "coredns-auth.labels" . | indent 4 }}
+spec:
+  type: {{ .Values.corednsAuth.service.type }}
+  ports:
+    - name: dns-udp
+      port: {{ .Values.corednsAuth.service.port }}
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: {{ .Values.corednsAuth.service.port }}
+      protocol: TCP
+      targetPort: 53
+  selector:
+    app.kubernetes.io/name: {{ include "coredns-auth.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}

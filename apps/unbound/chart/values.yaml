@@ -1,0 +1,45 @@
+unbound:
+  replicaCount: 3
+
+  image:
+    repository: mvance/unbound
+    tag: 1.19.3
+    pullPolicy: IfNotPresent
+
+  updaterImage:
+    repository: alpine
+    tag: "3.20"
+    pullPolicy: IfNotPresent
+
+  service:
+    type: LoadBalancer
+    loadBalancerIP: 192.168.50.221
+    externalTrafficPolicy: Cluster
+    annotations: {}
+
+  cache:
+    msg: 64m
+    rrset: 128m
+
+  threads: 2
+
+  forwardZone:
+    name: k8s.magomago.moe
+    forwardHost: coredns-auth.coredns-auth.svc.cluster.local
+
+  rpz:
+    refreshSeconds: 21600
+    sources:
+      - name: hagezi-pro
+        url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/rpz/pro.txt
+      - name: hagezi-tif-medium
+        url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/rpz/tif.medium.txt
+
+  topologySpread:
+    enabled: true
+
+  pdb:
+    enabled: true
+    minAvailable: 2
+
+  resources: {}

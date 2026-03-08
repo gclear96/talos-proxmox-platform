@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "unbound.fullname" . }}-config
+  labels:
+{{ include "unbound.labels" . | indent 4 }}
+data:
+  unbound.conf: |
+    server:
+      verbosity: 1
+      interface: 0.0.0.0
+      port: 53
+      do-daemonize: no
+      username: ""
+      directory: "/etc/unbound"
+      chroot: ""
+      access-control: 0.0.0.0/0 allow
+      do-ip6: no
+      rrset-cache-size: {{ .Values.unbound.cache.rrset }}
+      msg-cache-size: {{ .Values.unbound.cache.msg }}
+      num-threads: {{ .Values.unbound.threads }}
+      prefetch: yes
+      prefetch-key: yes
+      qname-minimisation: yes
+      harden-glue: yes
+      harden-dnssec-stripped: yes
+      harden-below-nxdomain: yes
+      serve-expired: yes
+      module-config: "respip validator iterator"
+
+    forward-zone:
+      name: "{{ .Values.unbound.forwardZone.name }}."
+      forward-host: "{{ .Values.unbound.forwardZone.forwardHost }}."
+
+{{- range .Values.unbound.rpz.sources }}
+    rpz:
+      name: {{ .name }}
+      zonefile: /etc/unbound/rpz/{{ .name }}.rpz
+{{- end }}

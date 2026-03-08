@@ -1,0 +1,118 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "unbound.fullname" . }}
+  labels:
+{{ include "unbound.labels" . | indent 4 }}
+spec:
+  replicas: {{ .Values.unbound.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "unbound.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "unbound.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      shareProcessNamespace: true
+{{- if .Values.unbound.topologySpread.enabled }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ include "unbound.name" . }}
+              app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+      initContainers:
+        - name: rpz-init
+          image: "{{ .Values.unbound.updaterImage.repository }}:{{ .Values.unbound.updaterImage.tag }}"
+          imagePullPolicy: {{ .Values.unbound.updaterImage.pullPolicy }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              apk add --no-cache curl
+              mkdir -p /etc/unbound/rpz
+{{- range .Values.unbound.rpz.sources }}
+              curl -fsSL "{{ .url }}" -o "/etc/unbound/rpz/{{ .name }}.rpz.tmp"
+              mv "/etc/unbound/rpz/{{ .name }}.rpz.tmp" "/etc/unbound/rpz/{{ .name }}.rpz"
+{{- end }}
+          volumeMounts:
+            - name: rpz
+              mountPath: /etc/unbound/rpz
+      containers:
+        - name: unbound
+          image: "{{ .Values.unbound.image.repository }}:{{ .Values.unbound.image.tag }}"
+          imagePullPolicy: {{ .Values.unbound.image.pullPolicy }}
+          args:
+            - -d
+            - -c
+            - /etc/unbound/unbound.conf
+          ports:
+            - name: dns-udp
+              containerPort: 53
+              protocol: UDP
+            - name: dns-tcp
+              containerPort: 53
+              protocol: TCP
+          livenessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 53
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+{{ toYaml .Values.unbound.resources | indent 12 }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/unbound/unbound.conf
+              subPath: unbound.conf
+            - name: rpz
+              mountPath: /etc/unbound/rpz
+        - name: rpz-updater
+          image: "{{ .Values.unbound.updaterImage.repository }}:{{ .Values.unbound.updaterImage.tag }}"
+          imagePullPolicy: {{ .Values.unbound.updaterImage.pullPolicy }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              apk add --no-cache curl procps
+              mkdir -p /etc/unbound/rpz
+              while true; do
+                changed=0
+{{- range .Values.unbound.rpz.sources }}
+                tmp="/etc/unbound/rpz/{{ .name }}.rpz.tmp"
+                dest="/etc/unbound/rpz/{{ .name }}.rpz"
+                if curl -fsSL "{{ .url }}" -o "$tmp"; then
+                  if [ ! -f "$dest" ] || ! cmp -s "$tmp" "$dest"; then
+                    mv "$tmp" "$dest"
+                    changed=1
+                  else
+                    rm -f "$tmp"
+                  fi
+                fi
+{{- end }}
+                if [ "$changed" -eq 1 ]; then
+                  pkill -HUP unbound || true
+                fi
+                sleep {{ .Values.unbound.rpz.refreshSeconds }}
+              done
+          volumeMounts:
+            - name: rpz
+              mountPath: /etc/unbound/rpz
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "unbound.fullname" . }}-config
+        - name: rpz
+          emptyDir: {}

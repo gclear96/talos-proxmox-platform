@@ -1,0 +1,9 @@
+corednsAuth:
+  zone:
+    name: k8s.magomago.moe
+    serial: "2026030801"
+    nsAddress: 192.168.50.220
+    records:
+      - name: "@"
+        type: A
+        value: 192.168.50.220

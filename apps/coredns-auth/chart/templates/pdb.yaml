@@ -1,0 +1,14 @@
+{{- if .Values.corednsAuth.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "coredns-auth.fullname" . }}
+  labels:
+{{ include "coredns-auth.labels" . | indent 4 }}
+spec:
+  minAvailable: {{ .Values.corednsAuth.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "coredns-auth.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}

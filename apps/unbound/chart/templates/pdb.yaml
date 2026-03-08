@@ -1,0 +1,14 @@
+{{- if .Values.unbound.pdb.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "unbound.fullname" . }}
+  labels:
+{{ include "unbound.labels" . | indent 4 }}
+spec:
+  minAvailable: {{ .Values.unbound.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "unbound.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}

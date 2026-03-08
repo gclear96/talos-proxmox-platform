@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "coredns-auth.fullname" . }}-zone
+  labels:
+{{ include "coredns-auth.labels" . | indent 4 }}
+data:
+  db.{{ .Values.corednsAuth.zone.name }}: |
+    $TTL {{ .Values.corednsAuth.zone.ttl }}
+    @ SOA {{ .Values.corednsAuth.zone.ns }}.{{ .Values.corednsAuth.zone.name }}. hostmaster.{{ .Values.corednsAuth.zone.name }}. {{ .Values.corednsAuth.zone.serial }} {{ .Values.corednsAuth.zone.soa.refresh }} {{ .Values.corednsAuth.zone.soa.retry }} {{ .Values.corednsAuth.zone.soa.expire }} {{ .Values.corednsAuth.zone.soa.minimum }}
+    @ NS {{ .Values.corednsAuth.zone.ns }}.{{ .Values.corednsAuth.zone.name }}.
+    {{ .Values.corednsAuth.zone.ns }} A {{ .Values.corednsAuth.zone.nsAddress }}
+{{- range .Values.corednsAuth.zone.records }}
+    {{ .name }} {{ .type }} {{ .value }}
+{{- end }}
+{{- if .Values.corednsAuth.zone.wildcard }}
+    * CNAME @
+{{- end }}

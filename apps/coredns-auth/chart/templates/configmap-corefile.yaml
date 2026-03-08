@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "coredns-auth.fullname" . }}-corefile
+  labels:
+{{ include "coredns-auth.labels" . | indent 4 }}
+data:
+  Corefile: |
+    {{ .Values.corednsAuth.zone.name }}:53 {
+      errors
+      health :8080
+      ready :8181
+      file /etc/coredns/zones/db.{{ .Values.corednsAuth.zone.name }}
+      reload 10s
+      log
+    }

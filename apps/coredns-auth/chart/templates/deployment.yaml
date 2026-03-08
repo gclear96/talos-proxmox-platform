@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "coredns-auth.fullname" . }}
+  labels:
+{{ include "coredns-auth.labels" . | indent 4 }}
+spec:
+  replicas: {{ .Values.corednsAuth.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "coredns-auth.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "coredns-auth.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: coredns
+          image: "{{ .Values.corednsAuth.image.repository }}:{{ .Values.corednsAuth.image.tag }}"
+          imagePullPolicy: {{ .Values.corednsAuth.image.pullPolicy }}
+          args:
+            - -conf
+            - /etc/coredns/Corefile
+          ports:
+            - name: dns-udp
+              containerPort: 53
+              protocol: UDP
+            - name: dns-tcp
+              containerPort: 53
+              protocol: TCP
+            - name: health
+              containerPort: 8080
+              protocol: TCP
+            - name: ready
+              containerPort: 8181
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8181
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+{{ toYaml .Values.corednsAuth.resources | indent 12 }}
+          volumeMounts:
+            - name: corefile
+              mountPath: /etc/coredns/Corefile
+              subPath: Corefile
+            - name: zones
+              mountPath: /etc/coredns/zones
+      volumes:
+        - name: corefile
+          configMap:
+            name: {{ include "coredns-auth.fullname" . }}-corefile
+        - name: zones
+          configMap:
+            name: {{ include "coredns-auth.fullname" . }}-zone
