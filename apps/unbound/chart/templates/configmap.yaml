@@ -30,7 +30,7 @@ data:
 
     forward-zone:
       name: "{{ .Values.unbound.forwardZone.name }}."
-      forward-host: "{{ .Values.unbound.forwardZone.forwardHost }}."
+      forward-addr: "{{ .Values.unbound.forwardZone.forwardAddr }}"
 
 {{- range .Values.unbound.rpz.sources }}
     rpz:

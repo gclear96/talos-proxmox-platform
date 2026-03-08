@@ -25,7 +25,7 @@ unbound:
 
   forwardZone:
     name: k8s.magomago.moe
-    forwardHost: coredns-auth.coredns-auth.svc.cluster.local
+    forwardAddr: "10.97.193.0"
 
   rpz:
     refreshSeconds: 21600

@@ -6,6 +6,9 @@ metadata:
 {{ include "coredns-auth.labels" . | indent 4 }}
 spec:
   type: {{ .Values.corednsAuth.service.type }}
+{{- if .Values.corednsAuth.service.clusterIP }}
+  clusterIP: {{ .Values.corednsAuth.service.clusterIP }}
+{{- end }}
   ports:
     - name: dns-udp
       port: {{ .Values.corednsAuth.service.port }}

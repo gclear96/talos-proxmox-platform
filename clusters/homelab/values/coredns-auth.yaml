@@ -1,4 +1,6 @@
 corednsAuth:
+  service:
+    clusterIP: "10.97.193.0"
   zone:
     name: k8s.magomago.moe
     serial: "2026030801"

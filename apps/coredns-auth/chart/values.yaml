@@ -9,6 +9,7 @@ corednsAuth:
   service:
     type: ClusterIP
     port: 53
+    clusterIP: ""
 
   zone:
     name: k8s.magomago.moe

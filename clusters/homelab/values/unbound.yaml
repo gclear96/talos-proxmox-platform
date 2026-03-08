@@ -3,7 +3,7 @@ unbound:
     loadBalancerIP: 192.168.50.221
   forwardZone:
     name: k8s.magomago.moe
-    forwardHost: coredns-auth.coredns-auth.svc.cluster.local
+    forwardAddr: "10.97.193.0"
   rpz:
     sources:
       - name: hagezi-pro
