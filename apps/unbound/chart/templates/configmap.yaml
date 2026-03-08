@@ -27,7 +27,7 @@ data:
       harden-below-nxdomain: yes
       serve-expired: yes
       module-config: "respip validator iterator"
-      domain-insecure: "{{ .Values.unbound.forwardZone.name }}"
+      domain-insecure: "{{ .Values.unbound.forwardZone.name }}."
 
     forward-zone:
       name: "{{ .Values.unbound.forwardZone.name }}."
