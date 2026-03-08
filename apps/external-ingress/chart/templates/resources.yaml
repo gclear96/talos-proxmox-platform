@@ -1,0 +1,66 @@
+{{- range .Values.externalIngress.routes }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .id }}
+  labels:
+{{ include "external-ingress.labels" $ | indent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - name: tcp
+      port: {{ .upstreamPort }}
+      protocol: TCP
+      targetPort: {{ .upstreamPort }}
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: {{ .id }}-slice
+  labels:
+    kubernetes.io/service-name: {{ .id }}
+{{ include "external-ingress.labels" $ | indent 4 }}
+addressType: IPv4
+ports:
+  - name: tcp
+    protocol: TCP
+    port: {{ .upstreamPort }}
+endpoints:
+  - addresses:
+      - {{ .upstreamHost | quote }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .id }}
+  labels:
+{{ include "external-ingress.labels" $ | indent 4 }}
+  annotations:
+    cert-manager.io/cluster-issuer: {{ $.Values.externalIngress.clusterIssuer | quote }}
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+{{- if eq .upstreamScheme "https" }}
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
+    nginx.ingress.kubernetes.io/proxy-ssl-verify: "off"
+{{- end }}
+{{- with .ingressAnnotations }}
+{{ toYaml . | indent 4 }}
+{{- end }}
+spec:
+  ingressClassName: {{ $.Values.externalIngress.ingressClassName }}
+  tls:
+    - hosts:
+        - {{ .host | quote }}
+      secretName: {{ default (printf "%s-tls" .id) .tlsSecretName }}
+  rules:
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .id }}
+                port:
+                  number: {{ .upstreamPort }}
+{{- end }}

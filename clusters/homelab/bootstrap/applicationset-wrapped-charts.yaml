@@ -67,6 +67,9 @@ spec:
           - name: unbound
             namespace: unbound
             path: apps/unbound/chart
+          - name: external-ingress
+            namespace: external-ingress
+            path: apps/external-ingress/chart
   template:
     metadata:
       name: 'platform-{{name}}'

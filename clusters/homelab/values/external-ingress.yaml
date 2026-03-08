@@ -1,0 +1,163 @@
+externalIngress:
+  ingressClassName: nginx
+  clusterIssuer: letsencrypt-prod
+  routes:
+    - id: adguard-ext
+      host: adguard.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.233
+      upstreamPort: 8083
+    - id: audiobookshelf-ext
+      host: audiobookshelf.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 13378
+    - id: backrest-ext
+      host: backrest.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 9898
+    - id: changedetection-ext
+      host: changedetection.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 5000
+    - id: location-ext
+      host: location.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 3012
+    - id: homepage-ext
+      host: homepage.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 3000
+    - id: hoarder-ext
+      host: hoarder.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 3010
+    - id: invidious-ext
+      host: yt.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 3011
+    - id: jellyseerr-ext
+      host: jellyseerr.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 5055
+    - id: opengist-ext
+      host: gist.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 6157
+    - id: paperless-ext
+      host: paperless.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 8050
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-body-size: "200m"
+    - id: pdf-ext
+      host: pdf.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 8065
+    - id: navidrome-ext
+      host: navidrome.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 4533
+    - id: homeassistant-ext
+      host: ha.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.215
+      upstreamPort: 8123
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    - id: immich-ext
+      host: photos.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 2283
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    - id: jellyfin-ext
+      host: jellyfin.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 8096
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    - id: nextcloud-ext
+      host: nextcloud.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 8090
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-body-size: "2g"
+    - id: syncthing-ext
+      host: syncthing.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 8384
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    - id: openwebui-ext
+      host: ai.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.175
+      upstreamPort: 3003
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    - id: seaweedfs-ext
+      host: backup-s3.magomago.moe
+      upstreamScheme: http
+      upstreamHost: 192.168.50.240
+      upstreamPort: 8333
+      ingressAnnotations:
+        nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    - id: opnsense-ext
+      host: opnsense.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.1
+      upstreamPort: 443
+    - id: truenas-ext
+      host: truenas.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.155
+      upstreamPort: 443
+    - id: pve1-ext
+      host: pve1.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.20
+      upstreamPort: 8006
+    - id: pve2-ext
+      host: pve2.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.21
+      upstreamPort: 8006
+    - id: pve3-ext
+      host: pve3.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.22
+      upstreamPort: 8006
+    - id: hachiware-ext
+      host: hachiware.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.249
+      upstreamPort: 8006
+    - id: shisa-ext
+      host: shisa.magomago.moe
+      upstreamScheme: https
+      upstreamHost: 192.168.50.193
+      upstreamPort: 8006

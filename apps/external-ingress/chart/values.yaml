@@ -1,0 +1,4 @@
+externalIngress:
+  ingressClassName: nginx
+  clusterIssuer: letsencrypt-prod
+  routes: []
