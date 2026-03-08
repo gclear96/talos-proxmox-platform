@@ -9,6 +9,7 @@ clusterIssuers:
     privateKeySecretRef: letsencrypt-staging
     dnsZones:
       - k8s.magomago.moe
+      - magomago.moe
     webhook:
       groupName: acme.porkbun.magomago.moe
       solverName: porkbun
@@ -24,6 +25,7 @@ clusterIssuers:
     privateKeySecretRef: letsencrypt-prod
     dnsZones:
       - k8s.magomago.moe
+      - magomago.moe
     webhook:
       groupName: acme.porkbun.magomago.moe
       solverName: porkbun
