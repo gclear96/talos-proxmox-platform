@@ -15,20 +15,18 @@ spec:
       targetPort: {{ .upstreamPort }}
 ---
 apiVersion: discovery.k8s.io/v1
-kind: EndpointSlice
+kind: Endpoints
 metadata:
-  name: {{ .id }}-slice
+  name: {{ .id }}
   labels:
-    kubernetes.io/service-name: {{ .id }}
 {{ include "external-ingress.labels" $ | indent 4 }}
-addressType: IPv4
-ports:
-  - name: tcp
-    protocol: TCP
-    port: {{ .upstreamPort }}
-endpoints:
+subsets:
   - addresses:
-      - {{ .upstreamHost | quote }}
+      - ip: {{ .upstreamHost | quote }}
+    ports:
+      - name: tcp
+        port: {{ .upstreamPort }}
+        protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
