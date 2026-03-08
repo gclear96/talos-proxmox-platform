@@ -49,6 +49,8 @@ spec:
         - name: unbound
           image: "{{ .Values.unbound.image.repository }}:{{ .Values.unbound.image.tag }}"
           imagePullPolicy: {{ .Values.unbound.image.pullPolicy }}
+          command:
+            - unbound
           args:
             - -d
             - -c
