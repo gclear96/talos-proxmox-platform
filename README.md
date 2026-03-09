@@ -42,6 +42,9 @@ ApplicationSet (`clusters/homelab/bootstrap/applicationset-oci.yaml`).
   - openwebui (`12.8.1`)
   - opengist (`0.6.0`)
   - stirling-pdf (`3.1.0`)
+  - coredns-auth (in-repo chart)
+  - unbound (in-repo chart)
+  - external-ingress (in-repo chart)
   - metallb `0.15.3`
   - cilium `1.18.1`
   - authentik `2025.10.3`
@@ -70,6 +73,9 @@ Wrapper-chart apps are deployed to fixed namespaces for production-style separat
 - `openwebui` → `openwebui`
 - `opengist` → `opengist`
 - `stirling-pdf` → `stirling-pdf`
+- `coredns-auth` → `coredns-auth`
+- `unbound` → `unbound`
+- `external-ingress` → `external-ingress`
 
 Additional apps can be enabled by adding entries to
 `clusters/homelab/bootstrap/applicationset-wrapped-charts.yaml` and creating
@@ -77,6 +83,9 @@ per-app overrides in `clusters/homelab/values/` as needed.
 
 For the full app onboarding process with Vault + Authentik integration, see
 `APP_ONBOARDING_IAC_SSO.md`.
+
+For onboarding non-Kubernetes LAN services behind HA ingress-nginx, see
+`docs/external-app-ingress.md`.
 
 ## Forgejo admin secret (no secrets in Git)
 
@@ -163,6 +172,12 @@ kubectl -n cert-manager create secret generic porkbun-key \
 - Longhorn has been removed from platform GitOps and fully decommissioned in-cluster.
 - Vault: configure storage backend and unseal strategy; defaults are not production-ready.
 - Authentik: database password + secret key are sourced from Vault (`authentik/env`); configure email + initial setup before exposing it broadly.
+
+## DNS and external ingress
+
+- Unbound (`platform-unbound`) is the LAN-facing recursive/filtering DNS and is exposed as a MetalLB `LoadBalancer` at `192.168.50.221`.
+- CoreDNS auth (`platform-coredns-auth`) is a dedicated authoritative server for `k8s.magomago.moe` and is used by Unbound for local-zone answers.
+- External reverse-proxy routes for non-Kubernetes LAN services are managed by the `external-ingress` chart in `clusters/homelab/values/external-ingress.yaml` and terminate on ingress-nginx (`192.168.50.220`).
 
 ## GitOps-managed Grafana + Authentik config
 
