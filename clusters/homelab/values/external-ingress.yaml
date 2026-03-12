@@ -126,6 +126,7 @@ externalIngress:
       ingressAnnotations:
         nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
         nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+        nginx.ingress.kubernetes.io/proxy-body-size: "0"
     - id: opnsense-ext
       host: opnsense.magomago.moe
       upstreamScheme: https
