@@ -2,6 +2,8 @@
 # Use LoadBalancer when MetalLB is configured.
 ingress-nginx:
   controller:
+    config:
+      proxy-body-size: "0"
     service:
       type: LoadBalancer
   # Expose Forgejo SSH via the ingress-nginx LoadBalancer (TCP service mapping).
