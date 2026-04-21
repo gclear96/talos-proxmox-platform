@@ -8,7 +8,6 @@ clusterIssuers:
     server: https://acme-staging-v02.api.letsencrypt.org/directory
     privateKeySecretRef: letsencrypt-staging
     dnsZones:
-      - k8s.magomago.moe
       - magomago.moe
     webhook:
       groupName: acme.porkbun.magomago.moe
@@ -24,7 +23,6 @@ clusterIssuers:
     server: https://acme-v02.api.letsencrypt.org/directory
     privateKeySecretRef: letsencrypt-prod
     dnsZones:
-      - k8s.magomago.moe
       - magomago.moe
     webhook:
       groupName: acme.porkbun.magomago.moe
