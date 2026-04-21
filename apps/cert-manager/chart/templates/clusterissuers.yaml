@@ -11,17 +11,11 @@ spec:
     privateKeySecretRef:
       name: {{ .privateKeySecretRef }}
     solvers:
-{{- range .solvers }}
       - selector:
           dnsZones:
 {{- range .dnsZones }}
             - {{ . }}
 {{- end }}
-{{- if .http01 }}
-        http01:
-          ingress:
-            ingressClassName: {{ .http01.ingressClassName }}
-{{- else }}
         dns01:
           webhook:
             groupName: {{ .webhook.groupName }}
@@ -33,8 +27,6 @@ spec:
               secretKeySecretRef:
                 name: {{ .webhook.secretKeySecretRef.name }}
                 key: {{ .webhook.secretKeySecretRef.key }}
-{{- end }}
-{{- end }}
 ---
 {{- end }}
 {{- end }}
