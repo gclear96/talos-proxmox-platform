@@ -1,4 +1,10 @@
 open-webui:
+  replicaCount: 1
+
+  extraEnvVars:
+    - name: ENABLE_DB_MIGRATIONS
+      value: "true"
+
   ollama:
     enabled: false
 
