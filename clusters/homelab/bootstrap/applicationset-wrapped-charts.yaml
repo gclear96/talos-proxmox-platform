@@ -61,6 +61,9 @@ spec:
           - name: opengist
             namespace: opengist
             path: apps/opengist/chart
+          - name: dawarich
+            namespace: dawarich
+            path: apps/dawarich/chart
           - name: coredns-auth
             namespace: coredns-auth
             path: apps/coredns-auth/chart

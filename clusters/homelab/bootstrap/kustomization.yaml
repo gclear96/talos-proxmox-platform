@@ -14,6 +14,7 @@ resources:
   - networkpolicy-argocd-egress.yaml
   - namespace-authentik.yaml
   - namespace-changedetection.yaml
+  - namespace-dawarich.yaml
   - networkpolicy-authentik.yaml
   - networkpolicy-authentik-egress.yaml
   - namespace-democratic-csi.yaml
@@ -37,6 +38,7 @@ resources:
   - rbac-vault-tokenreview.yaml
   - external-secrets-vault-argocd.yaml
   - external-secrets-vault-authentik.yaml
+  - external-secrets-vault-dawarich.yaml
   - external-secrets-vault-democratic-csi.yaml
   - external-secrets-vault-forgejo.yaml
   - external-secrets-vault-forgejo-runner.yaml
@@ -47,4 +49,5 @@ resources:
   - external-secrets-vault-velero.yaml
   - cronjob-etcd-s3-backup.yaml
   - cronjob-authentik-db-s3-backup.yaml
+  - cronjob-dawarich-db-s3-backup.yaml
   - prometheusrule-backups.yaml

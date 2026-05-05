@@ -1,0 +1,91 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dawarich-db-s3-backup
+  namespace: dawarich
+spec:
+  schedule: "45 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: dawarich-db-s3-backup
+        spec:
+          restartPolicy: Never
+          volumes:
+            - name: work
+              emptyDir: {}
+          initContainers:
+            - name: dump-db
+              image: postgres:17
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  ts="$(date -u +%Y%m%dT%H%M%SZ)"
+                  export PGPASSWORD="$DAWARICH_POSTGRES_PASSWORD"
+                  pg_dump -h "$DAWARICH_POSTGRES_HOST" -U "$DAWARICH_POSTGRES_USER" -d "$DAWARICH_POSTGRES_DB" -Fc -f "/work/dawarich-${ts}.dump"
+                  printf "%s" "$ts" > /work/timestamp
+              env:
+                - name: DAWARICH_POSTGRES_HOST
+                  value: platform-dawarich-postgresql
+                - name: DAWARICH_POSTGRES_DB
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-postgresql
+                      key: database
+                - name: DAWARICH_POSTGRES_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-postgresql
+                      key: username
+                - name: DAWARICH_POSTGRES_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-postgresql
+                      key: password
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+          containers:
+            - name: upload
+              image: minio/mc:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  ts="$(cat /work/timestamp)"
+                  bucket="${S3_DAWARICH_BUCKET:-k8s-dawarich-db}"
+                  mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
+                  mc cp "/work/dawarich-${ts}.dump" "backup/${bucket}/dawarich-${ts}.dump"
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-backup-s3
+                      key: AWS_ACCESS_KEY_ID
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-backup-s3
+                      key: AWS_SECRET_ACCESS_KEY
+                - name: S3_ENDPOINT
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-backup-s3
+                      key: S3_ENDPOINT
+                - name: S3_DAWARICH_BUCKET
+                  valueFrom:
+                    secretKeyRef:
+                      name: dawarich-backup-s3
+                      key: S3_DAWARICH_BUCKET
+              volumeMounts:
+                - name: work
+                  mountPath: /work

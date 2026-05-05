@@ -1,0 +1,9 @@
+apiVersion: v2
+name: dawarich
+version: 0.1.0
+type: application
+
+dependencies:
+  - name: dawarich
+    version: 2.3.0
+    repository: oci://ghcr.io/cogitri/charts

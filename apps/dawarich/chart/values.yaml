@@ -1,0 +1,15 @@
+postgis:
+  image:
+    repository: postgis/postgis
+    tag: 17-3.5-alpine
+    pullPolicy: IfNotPresent
+  storage:
+    size: 20Gi
+    storageClassName: democratic-iscsi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 2Gi

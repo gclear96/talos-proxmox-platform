@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-postgresql-init
+  labels:
+    app.kubernetes.io/name: dawarich-postgresql
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  001-postgis.sql: |
+    CREATE EXTENSION IF NOT EXISTS postgis;

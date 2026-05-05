@@ -1,0 +1,101 @@
+postgis:
+  storage:
+    size: 20Gi
+    storageClassName: democratic-iscsi
+
+dawarich:
+  image:
+    tag: "1.7.5"
+
+  existingEnvSecret: dawarich-app-config
+
+  keyBase:
+    existingSecret: dawarich-app-config
+
+  env:
+    timeZone: Asia/Tokyo
+    applicationProtocol: https
+    distanceUnit: km
+    railsEnv: production
+    railsLogToStdout: "true"
+    backgroundProcessingConcurrency: "5"
+
+  oidc:
+    enabled: true
+    providerName: Authentik
+    clientId:
+      value: dawarich
+    clientSecret:
+      existingSecret: dawarich-app-config
+      existingSecretKeyName: oidcClientSecret
+    issuer: https://authentik.k8s.magomago.moe/application/o/dawarich/.well-known/openid-configuration
+    redirectUri: https://dawarich.k8s.magomago.moe/users/auth/openid_connect/callback
+    autoRegister: true
+    allowEmailPasswordRegistration: false
+
+  dawarich:
+    replicaCount: 1
+    hosts:
+      - dawarich.k8s.magomago.moe
+    resources:
+      requests:
+        cpu: 100m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 4Gi
+
+  sidekiq:
+    replicaCount: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 4Gi
+
+  persistence:
+    public:
+      enabled: true
+      storageClass: democratic-iscsi
+      size: 10Gi
+    watched:
+      enabled: true
+      storageClass: democratic-iscsi
+      size: 10Gi
+    storage:
+      enabled: true
+      storageClass: democratic-iscsi
+      size: 10Gi
+
+  postgresql:
+    enabled: false
+    host: platform-dawarich-postgresql
+    port: 5432
+    auth:
+      database: dawarich
+      existingSecret: dawarich-postgresql
+
+  redis:
+    enabled: true
+    auth: true
+    existingSecret: dawarich-redis
+    authKey: redis-password
+    hardAntiAffinity: false
+
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      cert-manager.io/cluster-issuer: letsencrypt-prod
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    hosts:
+      - host: dawarich.k8s.magomago.moe
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: dawarich-tls
+        hosts:
+          - dawarich.k8s.magomago.moe
