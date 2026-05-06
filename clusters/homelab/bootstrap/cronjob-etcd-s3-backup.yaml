@@ -54,6 +54,7 @@ spec:
                   ts="$(date -u +%Y%m%dT%H%M%SZ)"
                   bucket="${S3_ETCD_BUCKET:-k8s-etcd}"
                   mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
+                  mc mb --ignore-existing "backup/${bucket}"
                   mc cp /work/etcd.snapshot "backup/${bucket}/etcd-${ts}.snapshot"
               env:
                 - name: AWS_ACCESS_KEY_ID

@@ -64,6 +64,7 @@ spec:
                   ts="$(cat /work/timestamp)"
                   bucket="${S3_DAWARICH_BUCKET:-k8s-dawarich-db}"
                   mc alias set backup "$S3_ENDPOINT" "$AWS_ACCESS_KEY_ID" "$AWS_SECRET_ACCESS_KEY"
+                  mc mb --ignore-existing "backup/${bucket}"
                   mc cp "/work/dawarich-${ts}.dump" "backup/${bucket}/dawarich-${ts}.dump"
               env:
                 - name: AWS_ACCESS_KEY_ID
