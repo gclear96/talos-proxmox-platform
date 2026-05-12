@@ -40,9 +40,20 @@ spec:
               set -eu
               apk add --no-cache curl
               mkdir -p /etc/unbound/rpz
+              fetch_rpz() {
+                url="$1"
+                dest="$2"
+                tmp="${dest}.tmp"
+                curl --retry 3 --retry-delay 5 -fsSL "$url" -o "$tmp"
+                if ! grep -Eq '(^\$TTL|[[:space:]]SOA[[:space:]])' "$tmp"; then
+                  rm -f "$tmp"
+                  echo "Downloaded RPZ from $url did not look like a DNS zone" >&2
+                  return 1
+                fi
+                mv "$tmp" "$dest"
+              }
 {{- range .Values.unbound.rpz.sources }}
-              curl -fsSL "{{ .url }}" -o "/etc/unbound/rpz/{{ .name }}.rpz.tmp"
-              mv "/etc/unbound/rpz/{{ .name }}.rpz.tmp" "/etc/unbound/rpz/{{ .name }}.rpz"
+              fetch_rpz "{{ .url }}" "/etc/unbound/rpz/{{ .name }}.rpz"
 {{- end }}
           volumeMounts:
             - name: rpz
@@ -92,12 +103,27 @@ spec:
               set -eu
               apk add --no-cache curl procps
               mkdir -p /etc/unbound/rpz
+              fetch_rpz() {
+                url="$1"
+                dest="$2"
+                tmp="${dest}.tmp"
+                if ! curl --retry 3 --retry-delay 5 -fsSL "$url" -o "$tmp"; then
+                  rm -f "$tmp"
+                  return 1
+                fi
+                if ! grep -Eq '(^\$TTL|[[:space:]]SOA[[:space:]])' "$tmp"; then
+                  rm -f "$tmp"
+                  echo "Downloaded RPZ from $url did not look like a DNS zone" >&2
+                  return 1
+                fi
+                return 0
+              }
               while true; do
                 changed=0
 {{- range .Values.unbound.rpz.sources }}
-                tmp="/etc/unbound/rpz/{{ .name }}.rpz.tmp"
                 dest="/etc/unbound/rpz/{{ .name }}.rpz"
-                if curl -fsSL "{{ .url }}" -o "$tmp"; then
+                tmp="${dest}.tmp"
+                if fetch_rpz "{{ .url }}" "$dest"; then
                   if [ ! -f "$dest" ] || ! cmp -s "$tmp" "$dest"; then
                     mv "$tmp" "$dest"
                     changed=1

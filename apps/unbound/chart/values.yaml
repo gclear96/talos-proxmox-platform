@@ -31,9 +31,9 @@ unbound:
     refreshSeconds: 21600
     sources:
       - name: hagezi-pro
-        url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/rpz/pro.txt
+        url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/pro.txt
       - name: hagezi-tif-medium
-        url: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/rpz/tif.medium.txt
+        url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/rpz/tif.medium.txt
 
   topologySpread:
     enabled: true
