@@ -120,6 +120,33 @@ spec:
             - /spec/volumeClaimTemplates/1/kind
             - /spec/volumeClaimTemplates/1/spec/volumeMode
             - /spec/volumeClaimTemplates/1/status
+        - group: apps
+          kind: StatefulSet
+          name: platform-dawarich-postgresql
+          jsonPointers:
+            - /spec/persistentVolumeClaimRetentionPolicy
+            - /spec/podManagementPolicy
+            - /spec/revisionHistoryLimit
+            - /spec/updateStrategy
+            - /spec/template/spec/dnsPolicy
+            - /spec/template/spec/restartPolicy
+            - /spec/template/spec/schedulerName
+            - /spec/template/spec/securityContext
+            - /spec/template/spec/terminationGracePeriodSeconds
+            - /spec/template/spec/containers/0/ports/0/protocol
+            - /spec/template/spec/containers/0/livenessProbe/failureThreshold
+            - /spec/template/spec/containers/0/livenessProbe/successThreshold
+            - /spec/template/spec/containers/0/livenessProbe/timeoutSeconds
+            - /spec/template/spec/containers/0/readinessProbe/failureThreshold
+            - /spec/template/spec/containers/0/readinessProbe/successThreshold
+            - /spec/template/spec/containers/0/readinessProbe/timeoutSeconds
+            - /spec/template/spec/containers/0/terminationMessagePath
+            - /spec/template/spec/containers/0/terminationMessagePolicy
+            - /spec/template/spec/volumes/0/configMap/defaultMode
+            - /spec/volumeClaimTemplates/0/apiVersion
+            - /spec/volumeClaimTemplates/0/kind
+            - /spec/volumeClaimTemplates/0/spec/volumeMode
+            - /spec/volumeClaimTemplates/0/status
       syncPolicy:
         automated:
           prune: true
