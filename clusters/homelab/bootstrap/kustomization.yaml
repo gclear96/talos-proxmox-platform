@@ -12,6 +12,7 @@ resources:
   - argocd-ingress.yaml
   - networkpolicy-argocd.yaml
   - networkpolicy-argocd-egress.yaml
+  - networkpolicy-argocd-egress-cilium.yaml
   - namespace-authentik.yaml
   - namespace-changedetection.yaml
   - namespace-dawarich.yaml
