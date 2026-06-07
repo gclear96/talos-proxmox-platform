@@ -111,3 +111,36 @@ spec:
               protocol: TCP
             - port: "443"
               protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: monitoring-grafana-auth-egress
+  namespace: monitoring
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/instance: platform-kube-prometheus-stack
+      app.kubernetes.io/name: grafana
+  egress:
+    # Current external Authentik path.
+    - toFQDNs:
+        - matchName: authentik.k8s.magomago.moe
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+
+    # New internal Authentik path.
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: authentik
+            app.kubernetes.io/component: server
+            app.kubernetes.io/instance: platform-authentik
+            app.kubernetes.io/name: authentik
+      toPorts:
+        - ports:
+            - port: "9000"
+              protocol: TCP
+            - port: "9443"
+              protocol: TCP
