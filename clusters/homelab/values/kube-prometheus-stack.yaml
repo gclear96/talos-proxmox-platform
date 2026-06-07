@@ -50,8 +50,8 @@ kube-prometheus-stack:
         client_secret: $__env{GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET}
         scopes: openid profile email groups
         auth_url: https://authentik.k8s.magomago.moe/application/o/authorize/
-        token_url: https://authentik.k8s.magomago.moe/application/o/token/
-        api_url: https://authentik.k8s.magomago.moe/application/o/userinfo/
+        token_url: http://platform-authentik-server.authentik.svc.cluster.local/application/o/token/
+        api_url: http://platform-authentik-server.authentik.svc.cluster.local/application/o/userinfo/
         use_pkce: true
         use_refresh_token: true
         allow_assign_grafana_admin: true
