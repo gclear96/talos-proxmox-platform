@@ -47,6 +47,14 @@ dawarich:
 
   sidekiq:
     replicaCount: 1
+    affinity:
+      podAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app.kubernetes.io/instance: platform-dawarich
+                app.kubernetes.io/name: platform-dawarich
+            topologyKey: kubernetes.io/hostname
     resources:
       requests:
         cpu: 100m
