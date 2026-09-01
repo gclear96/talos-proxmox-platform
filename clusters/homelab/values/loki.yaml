@@ -21,3 +21,6 @@ loki:
     replicas: 0
   backend:
     replicas: 0
+
+  chunksCache:
+    allocatedMemory: 1024
