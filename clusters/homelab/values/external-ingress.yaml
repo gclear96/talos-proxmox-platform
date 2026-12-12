@@ -166,5 +166,5 @@ externalIngress:
     - id: unifi-ext
       host: unifi.magomago.moe
       upstreamScheme: https
-      upstreamHost: 192.168.50.175
-      upstreamPort: 8443
+      upstreamHost: 192.168.50.135
+      upstreamPort: 11443
